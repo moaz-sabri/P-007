@@ -5,7 +5,7 @@
 ## الإعداد
 
 ```bash
-git clone <repo-url> && cd elements-lab
+git clone https://github.com/moaz-sabri/P-007.git && cd P-007
 npm start            # http://localhost:8000
 npm run check        # قبل كل Commit
 ```

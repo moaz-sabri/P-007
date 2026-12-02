@@ -21,7 +21,7 @@
 ## 🚀 التشغيل السريع
 
 ```bash
-git clone <repo-url> elements-lab && cd elements-lab
+git clone https://github.com/moaz-sabri/P-007.git P-007 && cd P-007
 npm start            # أو: php -S localhost:8000   أو: python3 -m http.server 8000
 ```
 
