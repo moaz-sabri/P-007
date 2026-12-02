@@ -1,0 +1,11 @@
+{
+  "name": "elements-lab",
+  "version": "0.2.0",
+  "description": "مختبر العناصر — جدول دوري تفاعلي للجوال (PWA)",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve -l 8000 .",
+    "check": "node scripts/check-data.mjs"
+  }
+}

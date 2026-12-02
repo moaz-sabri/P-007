@@ -1,0 +1,47 @@
+{
+  "categoryGroup": {
+    "alkali": "transition", "alkaline": "transition", "post": "transition",
+    "lanthanide": "transition", "actinide": "transition", "halogen": "nonmetal"
+  },
+  "defaults": {
+    "transition": { "solid": "ingot",   "liquid": "crucible", "gas": "flask-gas" },
+    "metalloid":  { "solid": "crystal", "liquid": "crucible", "gas": "flask-gas" },
+    "nonmetal":   { "solid": "powder",  "liquid": "vial",     "gas": "cylinder" },
+    "noble":      { "solid": "crystal", "liquid": "vial",     "gas": "neon-tube" },
+    "compound":   { "solid": "powder",  "liquid": "vial",     "gas": "flask-gas" },
+    "unknown":    { "solid": "atom-unknown" }
+  },
+  "overrides": {
+    "He": { "gas": "balloon", "label": "بالون هيليوم" },
+    "H":  { "gas": "balloon", "label": "بالون هيدروجين (قابل للاشتعال!)" },
+    "Fe": { "solid": "nail", "label": "مسمار حديد" },
+    "Cu": { "solid": "wire-coil", "label": "سلك نحاس" },
+    "Au": { "solid": "ring", "label": "خاتم ذهب" },
+    "Ag": { "solid": "spoon", "label": "ملعقة فضة" },
+    "Al": { "solid": "can", "label": "علبة ألمنيوم" },
+    "C":  { "solid": "pencil", "label": "رصاص قلم (غرافيت)" },
+    "Si": { "solid": "chip", "label": "شريحة إلكترونية" },
+    "Hg": { "liquid": "thermometer", "label": "ميزان حرارة زئبقي" },
+    "Br": { "liquid": "vial", "label": "قارورة بروم" },
+    "Ne": { "gas": "neon-tube", "color": "#ff4b2b", "label": "لافتة نيون" },
+    "O":  { "gas": "cylinder", "label": "أسطوانة أكسجين" },
+    "Cl": { "gas": "flask-gas", "color": "#c8e65a", "label": "غاز الكلور" },
+    "S":  { "solid": "powder", "color": "#f5d90a", "label": "مسحوق كبريت" },
+    "Na": { "solid": "jar-oil", "label": "صوديوم محفوظ بالزيت" },
+    "Pb": { "solid": "weight", "label": "ثقل صيد رصاص" },
+    "Zn": { "solid": "battery", "label": "بطارية (غلاف زنك)" },
+    "Ca": { "solid": "chalk", "label": "طبشورة" },
+    "Mg": { "solid": "ribbon", "label": "شريط مغنيسيوم" },
+    "U":  { "solid": "pellet", "label": "حبة وقود نووي" },
+    "Ga": { "solid": "ingot", "liquid": "spoon-melt", "label": "غاليوم بيدوب بالإيد" }
+  },
+  "compounds": {
+    "H2O":   { "solid": "ice-cube", "liquid": "glass", "gas": "steam-kettle", "label": "كاسة ماء" },
+    "NaCl":  { "solid": "salt-shaker", "label": "مملحة" },
+    "CO2":   { "gas": "soda-bubbles", "label": "فقاعات مشروب غازي" },
+    "Fe2O3": { "solid": "rusty-nail", "label": "مسمار صدي" },
+    "CH4":   { "gas": "stove-flame", "label": "شعلة غاز" },
+    "SiO2":  { "solid": "sand-pile", "label": "رمل" },
+    "Steel": { "solid": "beam", "label": "جسر فولاذ" }
+  }
+}
