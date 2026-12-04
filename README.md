@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![PWA](https://img.shields.io/badge/PWA-offline-success)
-![No build](https://img.shields.io/badge/build-none-lightgrey)
+![Foundation v2](https://img.shields.io/badge/Foundation-v2-blue)
 
 ## ✨ المميزات
 
@@ -16,18 +16,18 @@
 - 🔥 **الحرارة:** سلايدر + أزرار «ذوّب» و«بخّر» لتغيير الحالة.
 - ⚗️ **الدمج:** اختر عنصرين لتحصل على المركّب والمعادلة (ماء، ملح، صدأ…).
 - 📲 **PWA:** قابل للتثبيت ويعمل **بدون إنترنت**.
-- 🪶 **بلا اعتماديات:** Vanilla JS (ES modules) + CSS فقط، بلا بناء ولا backend.
+- 🪶 **بلا اعتماديات:** Vanilla JS (ES modules) + Sass، بلا backend — بناء موحّد (esbuild + sass) من Foundation.
 
 ## 🚀 التشغيل السريع
 
 ```bash
 git clone https://github.com/moaz-sabri/P-007.git P-007 && cd P-007
-npm start            # أو: php -S localhost:8000   أو: python3 -m http.server 8000
+npm install
+npm run dev          # بناء + مراقبة + http://127.0.0.1:8007
 ```
+أو `docker compose up -d` ← http://127.0.0.1:8007. النشر: `npm run build` ثم ارفع `dist/`.
 
-افتح `http://localhost:8000`. (لا تفتح `index.html` بالضغط المزدوج: المتصفح يمنع `fetch` و ES modules من `file://`.)
-
-**للتجربة على الجوال:** الحساسات والتثبيت تحتاج **HTTPS**. استخدم نفقاً مثل `cloudflared tunnel --url http://localhost:8000` أو انشر على أي استضافة ثابتة (GitHub Pages، Netlify، Cloudflare Pages).
+**للتجربة على الجوال:** الحساسات والتثبيت تحتاج **HTTPS**. استخدم نفقاً مثل `cloudflared tunnel --url http://127.0.0.1:8007` أو انشر على أي استضافة ثابتة (GitHub Pages، Netlify، Cloudflare Pages).
 
 ## 📚 التوثيق
 
@@ -40,27 +40,28 @@ npm start            # أو: php -S localhost:8000   أو: python3 -m http.serve
 ## 🗂️ هيكل المشروع
 
 ```
-├── index.html            نقطة الدخول
-├── manifest.webmanifest  إعدادات PWA
-├── sw.js                 Service Worker (الكاش والأوفلاين)
-├── css/style.css
-├── data/                 البيانات (JSON): العناصر، التفاعلات، المرئيات، اليومي
-├── js/
-│   ├── main.js           التجميع والتشغيل
-│   ├── explore.js        وضع الاستكشاف
-│   ├── table.js          الجدول الكامل
-│   ├── card.js           بطاقة العنصر (حرارة/حالة/شرح)
-│   ├── combine.js        الدمج
-│   ├── state.js          الحالة الفيزيائية والحرارة
-│   ├── sensors.js        الجاذبية والهزّ
-│   ├── pwa.js            التثبيت والتحديث
-│   └── scenes/           المشاهد المرئية (كل مشهد صنف)
-├── icons/  docs/  scripts/
+├── src/
+│   ├── index.html            نقطة الدخول
+│   ├── manifest.webmanifest  إعدادات PWA
+│   ├── i18n/                 نصوص الواجهة: ar.json, en.json
+│   ├── sass/app.scss         الأنماط (فاتح/داكن)
+│   └── js/
+│       ├── main.js           التجميع والتشغيل
+│       ├── ui/               explore, table, card, combine, install
+│       ├── domain/state.js   الحالة الفيزيائية والحرارة
+│       ├── services/sensors.js الجاذبية والهزّ
+│       ├── repositories/data.js تحميل البيانات
+│       ├── engine/scenes/    المشاهد المرئية (كل مشهد صنف)
+│       └── foundation/       وحدات Foundation (i18n, theme, pwa, sw)
+├── public/data/              البيانات (JSON): العناصر، التفاعلات، المرئيات، اليومي
+├── public/icons/
+├── scripts/  tests/  docs/  docker/
+└── foundation.json           هوية المشروع وإعداد البناء
 ```
 
 ## 🤝 المساهمة
 
-المساهمات مرحّب بها — أسهلها: **إضافة وصف حياتي لعنصر** (سطر واحد بـ `data/everyday.json`) أو **تفاعل جديد**. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md).
+المساهمات مرحّب بها — أسهلها: **إضافة وصف حياتي لعنصر** (سطر واحد بـ `public/data/everyday.json`) أو **تفاعل جديد**. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📄 الرخصة
 

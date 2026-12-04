@@ -1,45 +1,43 @@
-# Rules for AI-assisted work on Elements Lab (P-007)
+<!-- Managed by Foundation (kit/common/AI/RULES.md) — identical in every project. Change it in Foundation only. -->
+# RULES — قواعد العمل (Foundation Standard v2)
 
-1. **No build step, no bundler, no framework, no backend, no Docker.** This
-   is deliberate — see `README.md`'s "بلا اعتماديات" (no dependencies). Do
-   not propose webpack/esbuild, a Node API, or a Dockerfile unless the user
-   explicitly asks for a phase-two architecture change.
+المرجع الكامل: `MVP-Development-Foundation/STANDARD.md`. هذا الملف هو الخلاصة الملزمة.
 
-2. **Don't open `index.html` directly from disk when testing** — `fetch`
-   and ES modules are blocked under `file://`. Always serve it (`npm start`,
-   `php -S`, `python3 -m http.server`, etc.).
+## 1. قبل أي تعديل
+1. اقرأ `AI/PROJECT.md` ثم `foundation.json`.
+2. افهم الطبقة التي ستعدّلها قبل أن تلمسها.
+3. لا تغيّر التقنيات المعتمدة، ولا تضف مكتبة — هذه قرارات عامة تُتخذ في Foundation (`decisions/`).
 
-3. **Device sensors and PWA install/offline require HTTPS** (or localhost).
-   A tunnel (`cloudflared tunnel --url …`) or a real static host is needed
-   to test motion features on a phone.
+## 2. الملفات المُدارة — لا تُعدَّل هنا
+`AI/RULES.md`, `AI/WORKFLOW.md`, `AGENTS.md`, `.editorconfig`, `.gitattributes`, `.gitignore`,
+`eslint.config.js`, `scripts/build.mjs`, `scripts/serve.mjs`, `scripts/check.mjs`, `src/js/foundation/*`,
+`docker-compose.yml`, `docker/nginx/default.conf`, `.github/workflows/ci.yml`
+و(full-stack) `app/Core/*`, `docker/php/*`, `docker/mysql/my.cnf`.
+إن احتاج أحدها تغييراً: اقترح القرار في Foundation، ثم `node tools/sync.mjs` لكل المشاريع.
 
-4. **Every new/changed scene is its own class under `js/scenes/`**,
-   registered in `js/scenes/index.js` — follow the existing pattern
-   (`Scene.js` as the base, see `docs/SCENES.md`).
+## 3. البنية
+- الواجهة: `src/js/` بطبقات `ui → services → repositories`، و`domain/` نقي بلا I/O.
+- محركات الألعاب/المحاكاة: `src/js/engine/`.
+- الأنماط: `src/sass/` فقط. الترجمة: `src/i18n/<lang>.json` فقط.
+- ملفات ثابتة: `public/`. الناتج: `dist/` أو `public/assets/` — لا تُعدَّل يدوياً ولا تُرفع.
+- (full-stack) `Route → Middleware → Controller → Service → Repository → Model`:
+  - لا منطق أعمال في Controller، لا استعلام في Service، الاستعلامات في Repository عبر Eloquent.
+  - `public/` هو Document Root الوحيد، و`public/index.php` نقطة الدخول الوحيدة.
+  - ردود JSON: `{ "ok": true, "data": … }` / `{ "ok": false, "error": { "code", "message" } }`.
 
-5. **Data changes go in `data/*.json` only**, never hardcoded in JS. Run
-   `npm run check` after any data edit — it validates the JSON files and
-   the service worker's cache list, and CI re-runs it on every push.
+## 4. الكود
+- JavaScript ES modules فقط (لا TypeScript، لا IIFE globals جديدة).
+- PHP: `declare(strict_types=1);`، type declarations، PSR-4 (`App\` → `app/`)، PSR-12.
+- التسمية: ملفات JS/SCSS/Twig kebab-case، PHP classes PascalCase، مفاتيح التخزين `p{id}.{name}`.
+- لا نصوص واجهة داخل الكود: كل نص عبر `t("key")` ومفتاحه موجود في **كل** لغات `src/i18n/`.
+- الألوان عبر CSS variables — والوضع الداكن يعمل لكل عنصر جديد.
+- لا `innerHTML` لبيانات المستخدم بدون تهريب. لا أسرار في Git. Prepared statements / Eloquent دائماً.
 
-6. **CSP (`<meta>` tag in `index.html`) has no `'unsafe-inline'` for style
-   or script.** Keep it that way — don't add an inline `<script>` or
-   `style="…"` attribute; use external CSS/JS and `element.style` (CSSOM)
-   instead, which CSP always permits.
+## 5. بعد التنفيذ
+1. `npm run check` و `npm test` و `npm run build` — يجب أن تنجح كلها.
+2. حدّث `CHANGELOG.md` والتوثيق إن تغيّر سلوك أو بنية.
+3. **لا تدّعِ نجاح شيء لم تشغّله فعلاً.**
 
-7. **Bump the Service Worker's `VERSION` in `sw.js` before every deploy**
-   (per `docs/DEPLOYMENT.md`) — otherwise users on a cached build never see
-   the update.
-
-8. **Arabic-only is intentional for this prototype.** Don't add i18n
-   scaffolding unless asked — it would be premature for a phase-one
-   browser prototype.
-
-9. **"Never declare success without running it."** `npm run check` must
-   pass, and a manual click-through in a served browser (not `file://`) is
-   the real verification for anything touching scenes, sensors, or the
-   combine flow.
-
-10. **No Foundation Docker/PHP artifacts belong in this repo.** If a future
-    task asks to "apply Foundation structure" literally here, stop and
-    clarify with the user first — this project has no server tier for any
-    of that to attach to.
+## 6. Docker
+- `docker compose up -d` · `docker compose down` · `docker compose logs -f`
+- الخدمات `{service}-{id}`، المنفذ `8{id}`، phpMyAdmin `9{id}`.

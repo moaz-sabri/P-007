@@ -1,13 +1,14 @@
 # المساهمة في مختبر العناصر 🧪
 
-شكراً لاهتمامك! المشروع بلا بناء، فالبدء سريع.
+شكراً لاهتمامك! البدء سريع: أمر واحد للتطوير.
 
 ## الإعداد
 
 ```bash
 git clone https://github.com/moaz-sabri/P-007.git && cd P-007
-npm start            # http://localhost:8000
-npm run check        # قبل كل Commit
+npm install
+npm run dev          # http://127.0.0.1:8007
+npm run check && npm test   # قبل كل Commit
 ```
 
 ## ما الذي يمكنني فعله؟
@@ -29,7 +30,8 @@ npm run check        # قبل كل Commit
 
 - Vanilla JS بـES modules، بلا اعتماديات جديدة دون نقاش.
 - RTL-safe: استخدم `inset-inline`, `margin-inline` بدل `left/right` حين يمكن.
-- ملف جديد ⇒ أضفه إلى `ASSETS` بـ`sw.js` وارفع `VERSION`.
+- كل نص واجهة في `src/i18n/ar.json` و `en.json` عبر `t('key')`.
+- أسماء الملفات kebab-case (معيار Foundation).
 - لا تخلق كائنات داخل حلقات الرسم؛ نظّف الموارد بـ`destroy()`.
 - التزم بنمط الملفات الموجودة (علامات اقتباس مفردة، فاصلة منقوطة، تعليقات عربية).
 

@@ -7,7 +7,7 @@
 ## 1) أنشئ الملف
 
 ```js
-// js/scenes/Marble.js
+// src/js/engine/scenes/marble.js
 import { Scene } from './Scene.js';
 
 export class Marble extends Scene {
@@ -34,7 +34,7 @@ export class Marble extends Scene {
 ## 2) سجّله
 
 ```js
-// js/scenes/index.js
+// src/js/engine/scenes/index.js
 import { Marble } from './Marble.js';
 const registry = { /* … */ marble: Marble };
 ```
@@ -42,17 +42,17 @@ const registry = { /* … */ marble: Marble };
 ## 3) اربطه بالبيانات
 
 ```json
-// data/visuals.json → overrides
+// public/data/visuals.json → overrides
 "Hg": { "liquid": "marble", "color": "#c0c0c0", "label": "زئبق سائل" }
 ```
 
 ## 4) جرّبه فوراً
 
-`http://localhost:8000/#Hg:marble` يفرض المشهد بغض النظر عن البيانات.
+`http://127.0.0.1:8007/#Hg:marble` يفرض المشهد بغض النظر عن البيانات.
 
 ## 5) أضفه للكاش
 
-أضف `"./js/scenes/Marble.js"` إلى `ASSETS` في `sw.js` وارفع `VERSION`، ثم `npm run check`.
+لا شيء يدوي: البناء يضيف كل الملفات للكاش تلقائياً. شغّل `npm run check && npm test`.
 
 ## نصائح
 

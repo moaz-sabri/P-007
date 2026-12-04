@@ -1,11 +1,25 @@
 {
-  "name": "elements-lab",
+  "name": "p-007-elements-lab",
   "version": "0.2.0",
-  "description": "مختبر العناصر — جدول دوري تفاعلي للجوال (PWA)",
   "private": true,
+  "type": "module",
+  "description": "مختبر العناصر — جدول دوري تفاعلي للجوال (PWA)",
   "license": "MIT",
   "scripts": {
-    "start": "npx --yes serve -l 8000 .",
-    "check": "node scripts/check-data.mjs"
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "eslint src tests scripts && node --test \"tests/**/*.test.mjs\"",
+    "lint": "eslint src tests scripts",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "rtlcss": "^4.3.0",
+    "sass": "^1.83.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

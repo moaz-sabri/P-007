@@ -4,7 +4,7 @@
 
 بعد أي تعديل شغّل `npm run check`.
 
-## `data/elements.json` — العناصر (118)
+## `public/data/elements.json` — العناصر (118)
 
 ```json
 { "z": 26, "symbol": "Fe", "name": "حديد", "cat": "transition",
@@ -21,7 +21,7 @@
 | `mass` | الكتلة الذرية (تحدد صعود الغاز/نزوله) |
 | `pos` | `[عمود 1–18, صف 1–9]` (الصفان 8–9 للّانثانيدات/الأكتينيدات) |
 
-## `data/everyday.json` — المحتوى اليومي
+## `public/data/everyday.json` — المحتوى اليومي
 
 ```json
 { "groups": [{ "id": "home", "title": "🏠 موجود في بيتك", "items": ["H","O","Fe"] }],
@@ -31,7 +31,7 @@
 - `info[رمز] = [إيموجي, جملة قصيرة]` — **جملة ≤ 6 كلمات**، بلهجة بسيطة، وتصلح للبحث.
 - العنصر بلا `info` يظهر بأيقونة فئته.
 
-## `data/reactions.json` — التفاعلات
+## `public/data/reactions.json` — التفاعلات
 
 ```json
 { "a": "H", "b": "O", "result": "H2O",
@@ -42,7 +42,7 @@
 
 الترتيب `a`/`b` لا يهم. `visual` مفتاح في `visuals.compounds` أو كائن مباشر.
 
-## `data/visuals.json` — المرئيات
+## `public/data/visuals.json` — المرئيات
 
 | المفتاح | الوظيفة |
 |---|---|
@@ -51,7 +51,7 @@
 | `overrides[رمز]` | تخصيص عنصر: `{ solid: "pencil", color: "#444", label: "…" }` |
 | `compounds[مفتاح]` | نفس الشيء للمركّبات |
 
-أسماء المشاهد المتاحة: انظر `registry` في `js/scenes/index.js`.
+أسماء المشاهد المتاحة: انظر `registry` في `src/js/engine/scenes/index.js`.
 
 ## ✅ ما يفحصه `npm run check`
 

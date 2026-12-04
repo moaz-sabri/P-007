@@ -2,6 +2,13 @@
 
 يتبع [Keep a Changelog](https://keepachangelog.com) و[SemVer](https://semver.org).
 
+
+## [Unreleased]
+### Changed
+- Foundation Standard v2: `src/` + `public/` + بناء موحّد (esbuild + sass)، ونصوص الواجهة في `src/i18n/{ar,en}.json`.
+- أسماء الملفات kebab-case، والمشاهد في `src/js/engine/scenes/`.
+- الـ Service Worker موحّد ويُبنى تلقائياً (لا قائمة `ASSETS` يدوية).
+- لوحة ألوان فاتحة + Docker (`node-007`, `web-007` على 8007) + اختبارات `node --test`.
 ## [0.2.0] — 2026-12-02
 ### Added
 - PWA: manifest، Service Worker، أيقونات (maskable/apple-touch)، زر التثبيت، إشعار التحديث، شارة أوفلاين.

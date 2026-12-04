@@ -1,51 +1,22 @@
-# Workflow — Elements Lab (P-007)
+<!-- Managed by Foundation (kit/common/AI/WORKFLOW.md) — identical in every project. Change it in Foundation only. -->
+# WORKFLOW — طريقة العمل
 
-## Quick start
-```bash
-git clone https://github.com/moaz-sabri/P-007.git P-007 && cd P-007
-npm start        # npx serve, or: php -S localhost:8000 / python3 -m http.server 8000
-```
-Open http://localhost:8000. Don't double-click `index.html` — `fetch` and
-ES modules are blocked under `file://`.
+## مهمة عادية (ميزة / إصلاح)
+1. **افهم**: اقرأ `AI/PROJECT.md` وحدد الطبقة (ui / services / repositories / domain — أو Controller / Service / Repository).
+2. **خطط**: اكتب الخطوات باختصار. إن كانت المهمة تمس ملفاً مُداراً أو مكتبة جديدة → توقف واطلب قراراً عاماً.
+3. **نفّذ** على خطوات صغيرة، كل خطوة قابلة للتشغيل.
+4. **ترجم**: أي نص جديد → مفتاح في كل ملفات `src/i18n/`.
+5. **تحقق**: `npm run check` → `npm test` → `npm run build`.
+6. **وثّق**: `CHANGELOG.md` (قسم Unreleased) + docs عند تغيّر السلوك.
+7. **Commit**: Conventional Commits — `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.
 
-Testing sensors/install on a phone needs HTTPS: tunnel with
-`cloudflared tunnel --url http://localhost:8000`, or deploy to any static
-host.
+## قرار عام (يمس كل المشاريع)
+1. اكتب `decisions/NNNN-title.md` في Foundation (السياق، القرار، الأثر على كل مشروع).
+2. حدّث `STANDARD.md` و/أو `kit/`.
+3. ارفع `STANDARD_VERSION` (SemVer) في `STANDARD.md` و`tools/projects.json`.
+4. `node tools/sync.mjs` ثم `node tools/audit.mjs` — صفر مخالفات قبل الإغلاق.
 
-## Validate data
-```bash
-npm run check     # validates data/*.json + sw.js cache list; also runs in CI
-```
-
-## Deployment (static only — no Docker, no server)
-- **Before every deploy**: run `npm run check`, then bump `VERSION` in
-  `sw.js` (e.g. v2 → v3) so clients actually pick up the update.
-- **GitHub Pages**: Settings → Pages → branch `main` / root.
-- **Netlify / Cloudflare Pages**: empty build command, publish directory `.`.
-- **Nginx**: see the sample config in `docs/DEPLOYMENT.md` (now includes
-  `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
-- **Post-deploy check**: DevTools → Application → Manifest (no errors, icons
-  show) → Service Workers (status *activated*) → Lighthouse PWA/Installable
-  → airplane-mode reload → phone install + sensors.
-
-## What this pass changed (2026-12-04)
-- Added a strict CSP `<meta>` tag to `index.html`
-  (`default-src 'self'; style-src 'self'; img-src 'self' data:; object-src
-  'none'; base-uri 'none'; form-action 'none'`) — no inline scripts or
-  styles exist in the codebase, so no `'unsafe-inline'` exception was
-  needed, which is stricter than sibling static projects P-005/P-006.
-- Added `X-Content-Type-Options`, `X-Frame-Options`, and `Referrer-Policy`
-  to the sample Nginx config block in `docs/DEPLOYMENT.md`.
-- Added this `AI/` folder. No Docker-related changes were made or needed —
-  this project has no Docker file at all, by design, and Foundation's
-  Docker/service-naming standard has nothing to apply to here (see
-  `AI/PROJECT.md`).
-
-## Verify on your own machine
-```bash
-cd C:\Users\GySab\Desktop\P-007
-npm start
-```
-Open http://localhost:8000, open DevTools, and confirm no CSP violations
-in the console (there shouldn't be any — no inline script/style existed
-before this change either).
+## الإصدار
+1. `npm run check && npm test && npm run build`
+2. ارفع `version` في `package.json`، انقل Unreleased في `CHANGELOG.md` إلى رقم الإصدار.
+3. `git tag vX.Y.Z`

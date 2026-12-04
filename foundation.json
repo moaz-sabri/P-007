@@ -1,0 +1,15 @@
+{
+  "standard": "2.0.0",
+  "id": "007",
+  "name": "elements-lab",
+  "title": "Elements Lab",
+  "type": "frontend",
+  "languages": ["ar", "en"],
+  "csp": "default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "build": {
+    "root": "dist",
+    "js": { "src/js/main.js": "app.js" },
+    "css": { "src/sass/app.scss": "app.css" },
+    "html": ["src/index.html"]
+  }
+}
