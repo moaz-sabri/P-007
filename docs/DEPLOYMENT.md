@@ -28,6 +28,10 @@ server {
   index index.html;
   types { application/manifest+json webmanifest; }
 
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "no-referrer" always;
+
   location = /sw.js { add_header Cache-Control "no-cache"; }
   location /icons/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
 }
