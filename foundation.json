@@ -1,15 +1,40 @@
 {
-  "standard": "2.0.0",
+  "standard": "2.1.0",
   "id": "007",
   "name": "elements-lab",
   "title": "Elements Lab",
   "type": "frontend",
-  "languages": ["ar", "en"],
+  "tagline": "جدول دوري تفاعلي للجوال: أمِل الجوال لتحس بحالة المادة، وادمج عنصرين لترى المركّب.",
+  "description": "تطبيق تعليمي (PWA) لاستكشاف العناصر الكيميائية: وضع «استكشف» لغير المختصين، والجدول الدوري الكامل، وبطاقة لكل عنصر فيها مشهد مرئي يتفاعل مع الحرارة وحساسات الجوال، ودمج عنصرين لرؤية المركّب.",
+  "features": [
+    "118 عنصراً مع أين تجدها في حياتك",
+    "مشهد مرئي لكل عنصر: صلب / سائل / غاز حسب الحرارة",
+    "الجاذبية والهز من حساسات الجوال (أو السحب على الكمبيوتر)",
+    "دمج عنصرين: 23 تفاعلاً وسبائك وجزيئات ثنائية",
+    "يعمل دون إنترنت وقابل للتثبيت"
+  ],
+  "addons": [
+    "مشاهد Canvas (`src/js/engine/scenes`)",
+    "حساسات الجوال (DeviceMotion)"
+  ],
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "docs": {
+    "userGuide": true
+  },
   "csp": "default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "build": {
     "root": "dist",
-    "js": { "src/js/main.js": "app.js" },
-    "css": { "src/sass/app.scss": "app.css" },
-    "html": ["src/index.html"]
+    "js": {
+      "src/js/main.js": "app.js"
+    },
+    "css": {
+      "src/sass/app.scss": "app.css"
+    },
+    "html": [
+      "src/index.html"
+    ]
   }
 }

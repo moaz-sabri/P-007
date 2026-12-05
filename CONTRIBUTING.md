@@ -1,57 +1,9 @@
-# المساهمة في مختبر العناصر 🧪
+<!-- Managed by Foundation — identical in every project. -->
+# المساهمة — Elements Lab
 
-شكراً لاهتمامك! البدء سريع: أمر واحد للتطوير.
-
-## الإعداد
-
-```bash
-git clone https://github.com/moaz-sabri/P-007.git && cd P-007
-npm install
-npm run dev          # http://127.0.0.1:8007
-npm run check && npm test   # قبل كل Commit
-```
-
-## ما الذي يمكنني فعله؟
-
-| سهل | متوسط | متقدم |
-|---|---|---|
-| وصف حياتي لعنصر (`everyday.json`) | تفاعل جديد (`reactions.json`) | مشهد جديد ([SCENES.md](docs/SCENES.md)) |
-| تصحيح معلومة/إملاء | تخصيص مرئي عنصر (`visuals.json`) | تحسين أداء/وصولية |
-| تحسين نص بالدليل | ترجمة | اختبارات آلية |
-
-## معايير المحتوى
-
-- **اللغة:** عربية بسيطة يفهمها غير المختص؛ تجنّب المصطلحات الثقيلة.
-- **الدقة:** القيم الفيزيائية من مصدر موثوق (اذكره بالـPR). كلفن، ضغط جوي.
-- **الجمل القصيرة:** وصف الاستخدام ≤ 6 كلمات.
-- **السلامة:** لا تقدّم تعليمات لتصنيع مواد خطرة؛ التفاعلات توضيحية آمنة.
-
-## معايير الكود
-
-- Vanilla JS بـES modules، بلا اعتماديات جديدة دون نقاش.
-- RTL-safe: استخدم `inset-inline`, `margin-inline` بدل `left/right` حين يمكن.
-- كل نص واجهة في `src/i18n/ar.json` و `en.json` عبر `t('key')`.
-- أسماء الملفات kebab-case (معيار Foundation).
-- لا تخلق كائنات داخل حلقات الرسم؛ نظّف الموارد بـ`destroy()`.
-- التزم بنمط الملفات الموجودة (علامات اقتباس مفردة، فاصلة منقوطة، تعليقات عربية).
-
-## سير العمل
-
-1. افتح Issue لأي تغيير كبير.
-2. فرع من `main`: `feat/…` · `fix/…` · `docs/…` · `data/…`
-3. رسائل [Conventional Commits](https://www.conventionalcommits.org): `feat: add Hg liquid scene`
-4. شغّل `npm run check` وجرّب على **جوال حقيقي** (أو وضع الجوال بالمتصفح) مع/بدون حساسات.
-5. حدّث `CHANGELOG.md` تحت `[Unreleased]`.
-6. افتح PR بوصف + لقطة شاشة/GIF للتغييرات المرئية.
-
-## قائمة مراجعة PR
-
-- [ ] `npm run check` ينجح
-- [ ] يعمل على شاشة 360px بلا تمرير أفقي
-- [ ] يعمل أوفلاين (تحقق من ASSETS)
-- [ ] لا أخطاء بالـConsole
-- [ ] التوثيق/CHANGELOG محدَّثان
-
-## الإبلاغ عن مشكلة
-
-اذكر: الجهاز والمتصفح، هل مثبّت كتطبيق؟، الخطوات، لقطة شاشة، ورسائل الـConsole.
+1. اقرأ `AI/RULES.md` و`docs/ARCHITECTURE.md`.
+2. فرع من `main`: `feat/…` · `fix/…` · `docs/…`.
+3. نفّذ التغيير مع اختبار، وكل نص جديد في كل ملفات `src/i18n/`.
+4. قبل الـ Commit: `npm run check && npm test && npm run build`.
+5. Commit بصيغة Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`) وحدّث `CHANGELOG.md`.
+6. الملفات المُدارة (انظر `AI/RULES.md`) تتغير في Foundation فقط.

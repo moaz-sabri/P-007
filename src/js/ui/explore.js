@@ -20,7 +20,7 @@ export function renderExplore(root, elements, everyday, onSelect) {
 
   const tile = (e, big = false) => {
     const [emoji, use] = everyday.info[e.symbol] ?? [CAT_EMOJI[e.cat] ?? '🔹', ''];
-    const b = el('button', `tile cat-${e.cat}${big ? ' big' : ''}`);
+    const b = el('button', `el-tile cat-${e.cat}${big ? ' big' : ''}`);
     b.type = 'button';
     b.innerHTML = `<span class="em">${emoji}</span>
       <span class="tx"><b>${e.name}</b><small>${use || e.symbol}</small></span>
@@ -36,7 +36,7 @@ export function renderExplore(root, elements, everyday, onSelect) {
   const today = famous[day % famous.length];
   const hero = el('section', 'hero');
   hero.append(el('p', 'kicker', t('explore.today')), tile(today, true));
-  const rnd = el('button', 'surprise', t('explore.surprise'));
+  const rnd = el('button', 'surprise btn btn-sm btn-outline-secondary', t('explore.surprise'));
   rnd.type = 'button';
   rnd.addEventListener('click', () => onSelect(famous[Math.floor(Math.random() * famous.length)]));
   hero.append(rnd);
@@ -47,7 +47,7 @@ export function renderExplore(root, elements, everyday, onSelect) {
   for (const g of everyday.groups) {
     const s = el('section', 'group');
     s.append(el('h2', null, g.title));
-    const row = el('div', 'row');
+    const row = el('div', 'strip');
     g.items.map((x) => bySym.get(x)).filter(Boolean).forEach((e) => row.append(tile(e)));
     s.append(row);
     root.append(s);

@@ -12,7 +12,7 @@ const $ = (s) => document.querySelector(s);
 
 i18n.setLang(i18n.detect([]));
 i18n.apply();
-$('.top h1').dataset.offlineLabel = t('pwa.offlineBadge');
+$('.brand').dataset.offlineLabel = t('pwa.offlineBadge');
 theme.apply();
 initPWA();
 
@@ -35,12 +35,12 @@ async function boot() {
 
   // التبديل بين الوضعين (يُحفظ)
   const setView = (v) => {
-    document.querySelectorAll('.view').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+    document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === v));
     $('#explore').hidden = v !== 'explore';
     $('#table-wrap').hidden = v !== 'table';
     try { localStorage.setItem('p007.view', v); } catch {}
   };
-  document.querySelectorAll('.view').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
   let saved = null; try { saved = localStorage.getItem('p007.view'); } catch {}
   setView(saved || 'explore');
   $('#search').addEventListener('input', (ev) => { query = ev.target.value; apply(); });
