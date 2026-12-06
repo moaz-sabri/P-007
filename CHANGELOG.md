@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- Foundation Standard 2.2.0: `npm run package` يبني زيب النشر.
 ### Changed
 - Foundation Standard v2: `src/` + `public/` + بناء موحّد (esbuild + sass)، ونصوص الواجهة في `src/i18n/{ar,en}.json`.
 - أسماء الملفات kebab-case، والمشاهد في `src/js/engine/scenes/`.
