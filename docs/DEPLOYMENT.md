@@ -11,7 +11,8 @@ npm run dev            # بناء + مراقبة + http://127.0.0.1:8007
 
 ## Docker
 ```bash
-docker compose up -d               # node-007 يبني ويراقب، web-007 (nginx) يقدّم dist/
+docker compose up -d               # node-007 يبني مرة ثم يتوقف، web-007 (nginx) يقدّم dist/
+docker compose run --rm node-007 node scripts/serve.mjs --no-server   # مراقبة وإعادة بناء أثناء التطوير
 docker compose logs -f
 docker compose down
 ```
