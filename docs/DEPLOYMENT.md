@@ -18,7 +18,7 @@ docker compose down
 ```
 
 ## النشر من GitHub إلى VPS
-الدمج في الفرع الرئيسي ينشر وحده بعد نجاح CI. يدوياً: **Actions ← Deploy ← Run workflow** ← `check` (يفحص فقط) أو `deploy` أو `rollback` (يعيد ما قبل آخر نشر).
+الدمج في الفرع الرئيسي ينشر وحده بعد نجاح CI. يدوياً: **Actions ← Deploy ← Run workflow**. للرجوع إلى نسخة أقدم: افتح تشغيلها ثم **Re-run all jobs**.
 
 | السر | القيمة |
 |---|---|
