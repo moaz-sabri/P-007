@@ -38,10 +38,10 @@ async function boot() {
     document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-on', b.dataset.view === v));
     $('#explore').hidden = v !== 'explore';
     $('#table-wrap').hidden = v !== 'table';
-    try { localStorage.setItem('p007.view', v); } catch {}
+    try { localStorage.setItem('p007.view', v); } catch { /* storage disabled: the view is not remembered */ }
   };
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
-  let saved = null; try { saved = localStorage.getItem('p007.view'); } catch {}
+  let saved = null; try { saved = localStorage.getItem('p007.view'); } catch { /* storage disabled: default view */ }
   setView(saved || 'explore');
   $('#search').addEventListener('input', (ev) => { query = ev.target.value; apply(); });
   renderLegend($('#legend'), (c) => { cat = c; apply(); });
